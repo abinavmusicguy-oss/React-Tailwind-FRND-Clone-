@@ -1,0 +1,17 @@
+// FRND-clone — Web Preview (React + Tailwind) // This version runs in any mobile browser (no APK needed) // Features: splash screen, login mock, feed of live rooms, create room page (UI only) // Does NOT include backend yet — safe for demo/testing.
+
+import { useState } from "react"; import { motion } from "framer-motion"; import { Button } from "@/components/ui/button"; import { Card, CardContent } from "@/components/ui/card";
+
+export default function FrndWebApp() { const [page, setPage] = useState("splash");
+
+if (page === "splash") { return ( <div className="h-screen flex flex-col justify-center items-center bg-gradient-to-br from-purple-600 to-pink-500 text-white"> <motion.h1 className="text-4xl font-bold mb-6" initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} > FRND Clone </motion.h1> <Button onClick={() => setPage("login")} className="bg-white text-purple-600 font-semibold"> Start </Button> </div> ); }
+
+if (page === "login") { return ( <div className="h-screen flex flex-col justify-center items-center bg-gray-100"> <Card className="w-80"> <CardContent className="p-6 flex flex-col items-center"> <h2 className="text-xl font-semibold mb-4">Phone Login (Mock)</h2> <input
+type="text"
+placeholder="Enter phone number"
+className="border rounded p-2 mb-4 w-full text-center"
+/> <Button onClick={() => setPage("home")} className="w-full bg-purple-600 text-white"> Continue </Button> </CardContent> </Card> </div> ); }
+
+if (page === "home") { return ( <div className="min-h-screen bg-white"> <div className="flex justify-between items-center px-4 py-3 border-b"> <h1 className="text-xl font-semibold text-purple-700">Live Rooms</h1> <Button onClick={() => setPage("create")} className="bg-purple-600 text-white text-sm">+ Create</Button> </div> <div className="p-4 grid grid-cols-1 gap-4"> {[1, 2, 3, 4].map((room) => ( <Card key={room} className="shadow-md hover:shadow-lg cursor-pointer transition" onClick={() => alert('Join room ' + room)}> <CardContent className="p-4"> <h2 className="text-lg font-semibold">Room #{room}</h2> <p className="text-sm text-gray-500">Host: RJ_{room}</p> <p className="text-sm text-gray-400">🎧  {Math.floor(Math.random()*200)} listeners</p> </CardContent> </Card> ))} </div> </div> ); }
+
+if (page === "create") { return ( <div className="h-screen bg-gray-50 flex flex-col items-center justify-center"> <Card className="w-80"> <CardContent className="p-6"> <h2 className="text-xl font-semibold mb-4 text-center">Create Room</h2> <input type="text" placeholder="Room title" className="border rounded p-2 w-full mb-4" /> <Button onClick={() => setPage("home")} className="w-full bg-purple-600 text-white"> Start Room </Button> </CardContent> </Card> </div> ); } }
